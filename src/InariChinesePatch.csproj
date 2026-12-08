@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>InariChinesePatch</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GameDir>D:\SteamLibrary\steamapps\common\INARI Playtest</GameDir>
+    <ManagedDir>$(GameDir)\Inari_Data\Managed</ManagedDir>
+    <BepInExCore>$(GameDir)\BepInEx\core</BepInExCore>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BCL from game's Managed folder for exact Unity 6 Mono ABI match -->
+    <Reference Include="$(ManagedDir)\netstandard.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\mscorlib.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\System.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\System.Core.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\System.Runtime.Serialization.dll" Private="false" />
+
+    <!-- BepInEx & Harmony -->
+    <Reference Include="$(BepInExCore)\BepInEx.dll" Private="false" />
+    <Reference Include="$(BepInExCore)\0Harmony.dll" Private="false" />
+
+    <!-- Unity & Game Assemblies -->
+    <Reference Include="$(ManagedDir)\UnityEngine.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.TextCoreTextEngineModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.Localization.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.ResourceManager.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.Addressables.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Febucci.TextAnimator.Runtime.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Febucci.TextAnimator.TMP.Runtime.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Inari.Runtime.dll" Private="false" />
+  </ItemGroup>
+</Project>
