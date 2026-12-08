@@ -6,11 +6,11 @@
 
 ## 安装方法
 
-1. 在 Steam 中右键 **INARI Playtest** → **管理** → **浏览本地文件**，打开游戏根目录（含 `Inari.exe` 的文件夹）。
+1. 在 Steam 中右键 **INARI Playtest** → **管理** → **浏览本地文件**，打开游戏根目录。
 
 <img width="800" height="450" alt="open folder" src="https://github.com/user-attachments/assets/4b79f859-d264-4a25-8ac0-6e52626f24a0" />
 
-2. 将 [INARI-Playtest-ZH-CN.zip](INARI-Playtest-ZH-CN.zip) 中的全部文件直接解压到游戏根目录（或将 `patch/` 目录内的所有文件复制到游戏根目录）。
+2. 将 [INARI-Playtest-ZH-CN.zip](INARI-Playtest-ZH-CN.zip) 中的全部文件直接解压到游戏根目录。
 
 <img width="800" height="450" alt="install" src="https://github.com/user-attachments/assets/14a51a07-ff2f-4a12-b2bc-ed307fe20899" />
 
