@@ -294,10 +294,46 @@ namespace InariChinesePatch
 
                 if (TMP_Settings.defaultFontAsset != null)
                     RegisterGameFontFallback(TMP_Settings.defaultFontAsset);
+
+                EnsureChineseLineBreakingRules();
             }
             catch (Exception ex)
             {
                 Plugin.Log.LogWarning($"InjectIntoGlobalTMPSettings warning: {ex.Message}");
+            }
+        }
+
+        private static bool _lineBreakingReady;
+
+        public static void EnsureChineseLineBreakingRules()
+        {
+            if (_lineBreakingReady) return;
+            try
+            {
+                if (TMP_Settings.instance == null) return;
+                var rules = TMP_Settings.linebreakingRules;
+                if (rules == null) return;
+
+                if (rules.leadingCharacters == null)
+                    rules.leadingCharacters = new HashSet<uint>();
+                if (rules.followingCharacters == null)
+                    rules.followingCharacters = new HashSet<uint>();
+
+                const string cnLeading = "（【「『《〈〔｛“‘([{￥$";
+                const string cnFollowing = "，。！？、；：）】」』》〉〕｝”’…—·.,!?;:)]}%‰°";
+
+                int addedLead = 0, addedFollow = 0;
+                foreach (char c in cnLeading)
+                    if (rules.leadingCharacters.Add(c)) addedLead++;
+                foreach (char c in cnFollowing)
+                    if (rules.followingCharacters.Add(c)) addedFollow++;
+
+                _lineBreakingReady = true;
+                Plugin.Log.LogInfo($"TMP linebreaking rules ready (leading={rules.leadingCharacters.Count} (+{addedLead}), following={rules.followingCharacters.Count} (+{addedFollow}), hangulRule={TMP_Settings.useModernHangulLineBreakingRules}).");
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log.LogWarning($"EnsureChineseLineBreakingRules warning: {ex.Message}");
             }
         }
 

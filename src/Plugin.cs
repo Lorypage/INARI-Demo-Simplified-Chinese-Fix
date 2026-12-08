@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 
 namespace InariChinesePatch
 {
-    [BepInPlugin("com.inari.chinesepatch", "INARI Chinese Pixel Font Patch", "1.0.0")]
+    [BepInPlugin("com.inari.chinesepatch", "INARI Chinese Pixel Font Patch", "1.0.1")]
     public sealed class Plugin : BaseUnityPlugin
     {
         public static ManualLogSource Log { get; private set; }
@@ -77,7 +77,7 @@ namespace InariChinesePatch
             SceneManager.sceneLoaded += OnSceneLoaded;
             LocalizationSettings.SelectedLocaleChanged += OnSelectedLocaleChanged;
 
-            Log.LogInfo($"INARI Chinese Pixel Font Patch v1.0.0 initialized! ChineseEnabled={ChineseEnabled}");
+            Log.LogInfo($"INARI Chinese Pixel Font Patch v1.0.1 initialized! ChineseEnabled={ChineseEnabled}");
         }
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -85,6 +85,7 @@ namespace InariChinesePatch
             if (ChineseEnabled)
             {
                 PixelFontManager.EnsurePixelFont();
+                PixelFontManager.EnsureChineseLineBreakingRules();
                 LocalizationPatcher.SyncAllLoadedTables();
                 PixelFontManager.RefreshAllSceneTexts(true);
             }

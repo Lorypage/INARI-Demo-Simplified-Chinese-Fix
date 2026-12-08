@@ -208,6 +208,31 @@ namespace InariChinesePatch
         }
     }
 
+    // 2b. Fix LoadingReportView body wrapping for Simplified Chinese (no spaces between words).
+    // Original NewText sets enableWordWrapping=false and WrapKeepAll only replaces ASCII spaces with '\n'
+    // to emulate Korean word-break: keep-all while preserving 1:1 char indices with LoadingReportMorse.Encode.
+    // Enabling TMP Normal wrapping on Entry.Body wraps CJK cleanly inside maxW with zero extra '\n' characters,
+    // keeping Morse decoding, <waitfor> indices, Caret, LiveLines, and BuildParagraphEnds 100% aligned.
+    [HarmonyPatch(typeof(LoadingReportView), "WrapKeepAll")]
+    internal static class Patch_LoadingReportView_WrapKeepAll
+    {
+        static bool Prefix(TextMeshProUGUI t, string body, float maxW, ref string __result)
+        {
+            if (t == null) return true;
+
+            if (!Plugin.ChineseEnabled)
+            {
+                t.textWrappingMode = TextWrappingModes.NoWrap;
+                return true;
+            }
+
+            PixelFontManager.EnsureChineseLineBreakingRules();
+            t.textWrappingMode = TextWrappingModes.Normal;
+            __result = body ?? string.Empty;
+            return false;
+        }
+    }
+
     // 3. Startup & Language Setting integration (frame-0 Chinese locale selection)
     [HarmonyPatch(typeof(LocalizationSettings), "SelectLocaleUsingStartupSelectors")]
     internal static class Patch_LocalizationSettings_StartupLocale
